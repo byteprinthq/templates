@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "games": "all",
+  "closing": "stays",
+  "limits": {
+    "make": { "type": "switch", "default": true },
+    "put": { "type": "switch", "default": true }
+  }
+}

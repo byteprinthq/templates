@@ -1,0 +1,625 @@
+/* Your classes start with tplx: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(tplx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(tplx);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The panel writes buttons, labels and titles in capitals. Ours are plain. */
+:is(.tplx-page, .tplx-ask) :is(h1, h2, h3, p, span, div, label, legend, button, a, dt, dd),
+.tplx-title,
+[role='dialog']:has(.tplx-ask) button {
+    text-transform: none;
+    letter-spacing: normal;
+}
+:is(.tplx-page, .tplx-ask) {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--foreground);
+}
+.tplx-page > * + * {
+    margin-block-start: 20px;
+}
+.tplx-title {
+    display: block;
+}
+:is(.tplx-ask, .tplx-title)[dir='rtl'] {
+    text-align: right;
+}
+/* Every kind of field looks the same, on a card and in a dialog. */
+:is(.tplx-page, .tplx-ask) {
+    --input: var(--background);
+    --input-border: var(--border);
+}
+.tplx-ask {
+    max-height: min(64vh, 640px);
+    overflow-y: auto;
+    padding: 2px;
+}
+.tplx-ask > * + * {
+    margin-block-start: 18px;
+}
+@media (min-width: 640px) {
+    .tplx-ask[data-wide] {
+        width: 34rem;
+        max-width: 100%;
+    }
+}
+/* The panel gives a number field two borders, one around the other. */
+:is(.tplx-page, .tplx-ask) [data-ui='number-input'][data-part='root'] {
+    border-width: 0;
+}
+/* In a language that runs from right to left the closing sign moves to the other end of the title. */
+[data-ui='dialog']:has(.tplx-ask[dir='rtl']) {
+    direction: rtl;
+}
+[data-ui='dialog']:has(.tplx-ask[dir='rtl']) [data-part='close'] {
+    right: auto;
+    left: 0;
+}
+[data-ui='dialog']:has(.tplx-ask[dir='rtl']) [data-part='title'] {
+    padding-inline: 0 40px;
+}
+:is(.tplx-page, .tplx-ask)[dir='rtl'] [data-ui='select'][data-part='trigger'] {
+    right: auto;
+    left: 0;
+}
+:is(.tplx-page, .tplx-ask)[dir='rtl'] [data-ui='select'][data-part='input'] {
+    padding-inline: 0.75rem 2.5rem;
+}
+/* The sign that closes a dialog stands free, without a tile. */
+[role='dialog']:has(.tplx-ask) > div:last-child > button {
+    border-color: transparent;
+    background: transparent;
+}
+/* The panel's own quiet colour is too faint on a card in its stock theme. */
+.tplx-quiet {
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--foreground) 76%, transparent);
+    overflow-wrap: anywhere;
+}
+.tplx-wrong {
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--destructive) 55%, var(--foreground));
+}
+.tplx-strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.tplx-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.tplx-wait {
+    padding-block: 40px;
+}
+.tplx-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 4px;
+    background: #3fb950;
+}
+.tplx-dot[data-tone='wait'] {
+    background: #d9a21b;
+}
+.tplx-dot[data-tone='bad'] {
+    background: #e5534b;
+}
+.tplx-dot[data-tone='quiet'] {
+    border: 1.5px solid color-mix(in srgb, var(--foreground) 60%, transparent);
+    background: none;
+}
+
+/* Boxes */
+.tplx-box {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+.tplx-box > * + * {
+    margin-block-start: 14px;
+}
+.tplx-box > :is(h2, h3) {
+    font-size: 16px;
+    font-weight: 600;
+}
+.tplx-empty {
+    padding-block: 34px;
+    text-align: center;
+}
+.tplx-empty > * + * {
+    margin-block-start: 8px;
+}
+.tplx-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+.tplx-line > * + *,
+.tplx-buttons > * + * {
+    margin-block-start: 0;
+}
+.tplx-state {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.tplx-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.tplx-stack > * + * {
+    margin-block-start: 16px;
+}
+/* Tabs */
+.tplx-tabs {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+}
+.tplx-tab {
+    flex: none;
+    min-height: 42px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--foreground) 80%, transparent);
+    cursor: pointer;
+    transition: color 140ms ease-out, border-color 140ms ease-out;
+}
+.tplx-tab:hover,
+.tplx-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.tplx-tab[aria-selected='true'] {
+    border-color: var(--primary);
+}
+.tplx-tab:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.tplx-count {
+    margin-inline-start: 6px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+/* Fields */
+.tplx-field > .tplx-label {
+    display: block;
+    margin-block-end: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.tplx-field > :is(.tplx-quiet, .tplx-wrong) {
+    margin-block-start: 6px;
+    font-size: 13px;
+}
+.tplx-fields {
+    display: grid;
+    gap: 14px;
+}
+@media (min-width: 560px) {
+    .tplx-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tplx-fields[data-three] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.tplx-tick {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 40px;
+    padding-block: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    cursor: pointer;
+}
+.tplx-tick > :first-child {
+    margin-block-start: 3px;
+}
+.tplx-tick > span:last-child {
+    min-width: 0;
+    flex: 1;
+}
+.tplx-choices {
+    display: grid;
+    gap: 8px;
+}
+@media (min-width: 520px) {
+    .tplx-choices[data-columns] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.tplx-choices[data-columns] > .tplx-choice {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+.tplx-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 120ms ease-out;
+}
+.tplx-choice:hover {
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+.tplx-choice:active {
+    transform: scale(0.99);
+}
+.tplx-choice[data-on] {
+    border-color: var(--primary);
+}
+.tplx-choice:has(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.tplx-fold > summary {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+.tplx-fold > summary::-webkit-details-marker {
+    display: none;
+}
+.tplx-fold > summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-inline-start: 10px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 160ms ease-out;
+}
+.tplx-fold[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+.tplx-fold > :not(summary) {
+    margin-block-start: 12px;
+}
+.tplx-fold > :not(summary) > * + * {
+    margin-block-start: 16px;
+}
+.tplx-fields > *,
+.tplx-fold .tplx-fields > * {
+    margin-block-start: 0;
+}
+
+/* A bill */
+.tplx-bill > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 8px;
+    font-size: 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.tplx-bill > div:last-child {
+    border-bottom: 0;
+}
+.tplx-bill > div[data-strong] {
+    font-size: 16px;
+    font-weight: 600;
+}
+.tplx-bill dt {
+    flex-shrink: 0;
+    max-width: 50%;
+    overflow-wrap: anywhere;
+}
+.tplx-bill dd {
+    min-width: 45%;
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+/* The cards of templates */
+.tplx-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+    gap: 16px;
+}
+.tplx-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+    transition: border-color 160ms ease-out;
+    animation: tplx-in 180ms ease-out backwards;
+}
+.tplx-card:hover {
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+.tplx-card > img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+.tplx-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+}
+.tplx-card h2 {
+    font-size: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.tplx-card-end {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-block-start: auto;
+    padding-block-start: 4px;
+}
+.tplx-card-end button {
+    width: 100%;
+    justify-content: center;
+}
+/* Lists */
+.tplx-list {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    overflow: hidden;
+}
+.tplx-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    width: 100%;
+    min-height: 58px;
+    padding: 10px 16px;
+    text-align: start;
+    font-size: 14px;
+}
+.tplx-row + .tplx-row,
+li + li > .tplx-row {
+    border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+button.tplx-row {
+    cursor: pointer;
+    transition: background-color 140ms ease-out;
+}
+button.tplx-row:hover {
+    background: color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+button.tplx-row:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.tplx-row > :first-child {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+.tplx-row .tplx-quiet {
+    font-size: 13px;
+}
+.tplx-link {
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.tplx-link:hover {
+    text-decoration: underline;
+}
+.tplx-thumb {
+    width: 120px;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.tplx-scroll {
+    max-height: 250px;
+    overflow-y: auto;
+}
+.tplx-save {
+    position: sticky;
+    inset-block-end: 12px;
+    z-index: 5;
+}
+
+@media (pointer: coarse), (max-width: 47.99rem) {
+    :is(.tplx-page, .tplx-ask) button:not([role='switch'], [role='checkbox']) {
+        min-height: 40px;
+    }
+}
+.tplx-in {
+    animation: tplx-in 180ms ease-out;
+}
+.tplx-in > * + * {
+    margin-block-start: 16px;
+}
+@keyframes tplx-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.tplx-page, .tplx-ask) * {
+        animation: none;
+        transition: none;
+    }
+}
+/* A question instead of the buttons, before something written is lost. */
+.tplx-leave {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    font-size: 14px;
+}
+.tplx-leave > .tplx-buttons {
+    margin-inline-start: auto;
+}
+
+.tplx-bar {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--foreground) 12%, transparent);
+}
+.tplx-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--primary);
+    transition: inline-size 400ms ease-out;
+}
+.tplx-tick[data-off] {
+    cursor: default;
+    opacity: 0.6;
+}
+
+/* Files, folder by folder */
+.tplx-files {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.tplx-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 4px 12px;
+    padding-inline-start: calc(12px + var(--deep, 0) * 20px);
+    font-size: 14px;
+}
+.tplx-file + .tplx-file {
+    border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+}
+.tplx-file > .tplx-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: start;
+}
+.tplx-file > button.tplx-name {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+}
+.tplx-file > button.tplx-name::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+    transition: transform 140ms ease-out;
+}
+[dir='rtl'] .tplx-file > button.tplx-name::before {
+    transform: rotate(135deg);
+}
+.tplx-file > button.tplx-name[aria-expanded='true']::before {
+    transform: rotate(45deg);
+}
+.tplx-file > button.tplx-name:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+    border-radius: 4px;
+}
+.tplx-file > .tplx-quiet {
+    flex: none;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.tplx-file[data-out] > .tplx-name {
+    color: color-mix(in srgb, var(--foreground) 62%, transparent);
+}
+.tplx-find {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 210px);
+    gap: 6px 14px;
+    align-items: center;
+    padding-block: 10px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.tplx-find:last-child {
+    border-bottom: 0;
+}
+@media (max-width: 559px) {
+    .tplx-find {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.tplx-paths {
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+.tplx-paths > li {
+    direction: ltr;
+    text-align: start;
+}
+[dir='rtl'] .tplx-paths > li {
+    text-align: right;
+}
+/* Values for many servers at once */
+.tplx-table {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.tplx-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+.tplx-table :is(th, td) {
+    min-width: 150px;
+    padding: 6px;
+    text-align: start;
+    vertical-align: top;
+}
+.tplx-table th {
+    padding: 10px 8px 4px;
+    font-weight: 500;
+}
+.tplx-table :is(th, td):first-child {
+    min-width: 34px;
+    padding-inline-start: 12px;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+}

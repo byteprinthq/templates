@@ -1,0 +1,74 @@
+{
+  "id": "templates",
+  "name": "Templates",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Save a finished game server as a template, with its settings, plugins and start, and make new servers from it. Passwords and keys stay out.",
+  "provider": "Templates\\TemplatesProvider",
+  "autoload": {
+    "Templates\\": "php/"
+  },
+  "requires": {
+    "panel": "^2.0",
+    "php": "^8.3",
+    "sdk": "^2.0"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "tplx",
+    "screens": [
+      {
+        "id": "main",
+        "area": "server",
+        "path": "templates",
+        "permission": [
+          "ext.templates.view"
+        ],
+        "nav": {
+          "label": "Templates",
+          "icon": "layout-template",
+          "group": "Files and backups",
+          "order": 60
+        },
+        "when": {
+          "runtime": true
+        }
+      },
+      {
+        "id": "people",
+        "area": "account",
+        "path": "templates",
+        "nav": {
+          "label": "Templates",
+          "icon": "layout-template",
+          "order": 30
+        }
+      },
+      {
+        "id": "admin",
+        "area": "admin",
+        "path": "templates",
+        "nav": {
+          "label": "Templates",
+          "icon": "layout-template",
+          "group": "Servers",
+          "order": 40
+        }
+      }
+    ]
+  },
+  "routes": {
+    "root": [
+      "template-pictures"
+    ]
+  },
+  "keywords": [
+    "templates",
+    "server template",
+    "clone",
+    "deploy"
+  ]
+}
