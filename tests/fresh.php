@@ -337,4 +337,31 @@ test('a template with a database, and the panel has no database host', function 
     is('nothing was made', $before, Server::query()->count());
 });
 
+// Every job of the schedule asks first: with nothing set up none of them runs.
+$schedule = new Illuminate\Console\Scheduling\Schedule();
+app(Pterodactyl\Services\Extensions\ExtensionConsoleRegistry::class)->schedule($schedule);
+$job = fn (string $name) => collect($schedule->events())->first(fn ($event): bool => $event->description === $name);
+$asks = fn (): array => [$job('templates:clock')->filtersPass(app()), $job('templates:tidy')->filtersPass(app())];
+DB::beginTransaction();
+Job::query()->delete();
+Version::query()->delete();
+Template::query()->delete();
+DB::table('tplx_pictures')->delete();
+$folders = Illuminate\Support\Facades\File::isDirectory($work = Templates\Store::usual().'/work') ? Illuminate\Support\Facades\File::directories($work) : [];
+foreach ($folders as $folder) {
+    Illuminate\Support\Facades\File::deleteDirectory($folder);
+}
+is('nothing set up, no job runs', [false, false], $asks());
+DB::rollBack();
+is('templates are there, the hour tidies', true, $asks()[1]);
+is('not at the full hour with all the others', false, str_starts_with($job('templates:tidy')->expression, '0 '));
+// The tidying asks nodes and the store outside: the planner only hands it to the queue, one at a time.
+Illuminate\Support\Facades\Bus::fake();
+app(Illuminate\Bus\UniqueLock::class, ['cache' => app('cache.store')])->release(new Templates\Tidy());
+$job('templates:tidy')->run(app());
+$job('templates:tidy')->run(app());
+is('handed to the queue, once', 1, Illuminate\Support\Facades\Bus::dispatched(Templates\Tidy::class)->count());
+is('one at a time, and it ends before the worker stops it', [true, true], [new Templates\Tidy() instanceof Illuminate\Contracts\Queue\ShouldBeUnique, (new Templates\Tidy())->timeout < 60]);
+app(Illuminate\Bus\UniqueLock::class, ['cache' => app('cache.store')])->release(new Templates\Tidy());
+
 done();

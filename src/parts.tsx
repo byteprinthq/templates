@@ -2,6 +2,7 @@ import { Button, Checkbox, Dialog, Select, type SelectOption, Spinner, useNaviga
 import { Fragment, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { why } from './api';
 import { useWords } from './words';
+import { mark } from './mark';
 
 type Tone = 'good' | 'wait' | 'bad' | 'quiet';
 export const Dot = ({ tone }: { tone: Tone }) => <span aria-hidden className='tplx-dot' data-tone={tone} />;
@@ -82,7 +83,7 @@ export function Ask({ title, onClose, busy, children, footer, wide, kept }: { ti
         >
             <div
                 dir={dir}
-                className='tplx-ask'
+                ref={mark} className='tplx-ask'
                 data-wide={wide || undefined}
                 onInputCapture={({ target }) => {
                     if ((target instanceof HTMLTextAreaElement || (target instanceof HTMLInputElement && !['checkbox', 'radio', 'file'].includes(target.type))) && !typed.current.has(target)) {

@@ -7,7 +7,7 @@
 /* The panel writes buttons, labels and titles in capitals. Ours are plain. */
 :is(.tplx-page, .tplx-ask) :is(h1, h2, h3, p, span, div, label, legend, button, a, dt, dd),
 .tplx-title,
-[role='dialog']:has(.tplx-ask) button {
+[role='dialog'][data-templates] button {
     text-transform: none;
     letter-spacing: normal;
 }
@@ -49,14 +49,14 @@
     border-width: 0;
 }
 /* In a language that runs from right to left the closing sign moves to the other end of the title. */
-[data-ui='dialog']:has(.tplx-ask[dir='rtl']) {
+[role='dialog'][data-templates][data-templates='rtl'] {
     direction: rtl;
 }
-[data-ui='dialog']:has(.tplx-ask[dir='rtl']) [data-part='close'] {
+[role='dialog'][data-templates][data-templates='rtl'] [data-part='close'] {
     right: auto;
     left: 0;
 }
-[data-ui='dialog']:has(.tplx-ask[dir='rtl']) [data-part='title'] {
+[role='dialog'][data-templates][data-templates='rtl'] [data-part='title'] {
     padding-inline: 0 40px;
 }
 :is(.tplx-page, .tplx-ask)[dir='rtl'] [data-ui='select'][data-part='trigger'] {
@@ -67,7 +67,7 @@
     padding-inline: 0.75rem 2.5rem;
 }
 /* The sign that closes a dialog stands free, without a tile. */
-[role='dialog']:has(.tplx-ask) > div:last-child > button {
+[role='dialog'][data-templates] > div:last-child > button {
     border-color: transparent;
     background: transparent;
 }

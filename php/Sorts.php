@@ -23,7 +23,7 @@ final class Sorts
     private const string SHUT = '~^(?:.*/)?(?:node_modules|\.git|\.venv|venv|__pycache__|\.npm|\.yarn|\.pnpm-store|\.cache|\.local|\.steam|steamapps|Steam|steamcmd)$~D';
 
     /** Folders of Byteprint's extensions in a server. Each has its own rights and its own page. */
-    private const string OURS = '~^\.(?:templates|trash|saves|worlds|market|games|backups-plus|versions|eggs|importer|byteprint|scanner|config|files|seasons|zomboid|cfxtools|rusttools|arktools|zomboidtools|appsx|network|terraria|palworld|planner)(?:[-/]|$)~';
+    private const string OURS = '~^\.(?:templates|trash|saves|worlds|market|games|backups-plus|versions|eggs|importer|byteprint|scanner|config|files|seasons|zomboid|cfxtools|rusttools|arktools|zomboidtools|appsx|network|terraria|palworld|planner|factorio)(?:[-/]|$)~';
 
     private const string KEYS = '~(?:^|/)(?:\.ssh|\.gnupg|\.aws|\.docker|\.kube|\.config/gcloud|\.wwebjs_auth|(?:auth_info|auth_state|baileys_auth)[^/]*)(?:/|$)|(?:^|/)(?:creds\.json|acme\.json|\.htpasswd)$|\.session(?:-journal)?$|(?:^|/)(?:id_(?:rsa|dsa|ecdsa|ed25519)[^/]*|[^/]+\.(?:pem|key|p12|pfx|jks|keystore|ppk|asc|kdbx)|\.netrc|\.pgpass|\.my\.cnf|\.git-credentials|\.bash_history|\.zsh_history|\.sh_history|\.node_repl_history|\.python_history|authorized_keys|known_hosts)$~iD';
 

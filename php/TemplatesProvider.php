@@ -33,8 +33,12 @@ final class TemplatesProvider extends ExtensionProvider
         }
         $this->registerRootRoutes($this->extensionPath('routes', 'pictures.php'), 'template-pictures');
         $this->registerSchedule(function (Schedule $schedule): void {
-            $schedule->call(Clock::tick(...))->everyMinute()->name('templates:clock')->withoutOverlapping(5);
-            $schedule->call(Clock::tidy(...))->hourly()->name('templates:tidy')->withoutOverlapping(30);
+            $schedule->call(Clock::tick(...))->everyMinute()->when(Clock::waits(...))->name('templates:clock')->withoutOverlapping(5);
+            // A minute of its own, so that the work of the hour does not all start at once.
+            // It asks nodes and the store outside: the planner only asks our tables and hands the work to the queue.
+            $schedule->call(static function (): void {
+                Tidy::dispatch();
+            })->hourlyAt(crc32($this->id()) % 60)->when(Clock::stale(...))->name('templates:tidy')->withoutOverlapping(30);
         });
 
         // Inside the panel's own transaction: a job knows its server from the moment it exists.
