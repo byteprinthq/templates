@@ -2,11 +2,11 @@
 
 Save a finished game server in Pterodactyl as a template, with its settings, plugins and start, and make new servers from it.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The page Templates of a server](art/page.webp)
 
-    byp install https://github.com/byteprinthq/templates
+    blx install https://github.com/bloxent/templates
 
 ## What you get
 
@@ -85,20 +85,20 @@ The server stops only when everything is ready, and starts again afterwards.
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/templates/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/templates/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/templates
+    blx install https://github.com/bloxent/templates
 
 The panel's scheduler (cron) and its queue have to run, as Pterodactyl asks for anyway.
 
 Languages: English, Arabic, German, French, Spanish, Russian, Chinese. The panel takes the word in its menu from the package, so that one stays
-English unless the extension [Languages](https://github.com/byteprinthq/languages) is installed.
+English unless the extension [Languages](https://github.com/bloxent/languages) is installed.
 
 ## What goes in, and what does not
 
@@ -140,13 +140,13 @@ At first each person has 2 GB for 20 templates, one template can have 1 GB and 2
 It is refused if a name in it leads elsewhere, if it holds links or devices, the same name twice, something its own list does not name, or far more than it says; also if a part was
 changed. Nothing in it runs while it is checked. Its start command is only used if an administrator says so. If your panel has no egg that is surely the same, you choose the games it fits.
 
-A template can hold plugins and programs of other people. With the extension [Node](https://github.com/byteprinthq/node) its program looks for harmful files before a template
+A template can hold plugins and programs of other people. With the extension [Node](https://github.com/bloxent/node) its program looks for harmful files before a template
 is put on a server. Without it nobody looks, and the page says so.
 
 ## With other extensions
 
-- [Node](https://github.com/byteprinthq/node): looks for harmful files, and knows the size of folders that stay out. Everything else works without it.
-- [Plans](https://github.com/byteprinthq/plans): decide by game and egg whether Templates is there, and whether templates may be made or put on.
+- [Node](https://github.com/bloxent/node): looks for harmful files, and knows the size of folders that stay out. Everything else works without it.
+- [Plans](https://github.com/bloxent/plans): decide by game and egg whether Templates is there, and whether templates may be made or put on.
 
 While Switch Game, Saves, Versions, Worlds, Importer, Market, a Rust wipe or Backups Plus is at work on a server, or the panel makes a backup of it,
 no template is put on or taken back there. Uploads in Files and restores from Trash are not announced to anybody: each file then is wholly
@@ -158,7 +158,7 @@ Nothing, unless you choose an S3 storage: then the files of templates go there.
 
 ## Remove it
 
-    byp remove templates
+    blx remove templates
 
 Servers made from templates stay as they are. The templates, their files and the tables (`tplx_...`) are deleted. Old files that were kept for taking a template back stay in the
 servers, in the folder `.templates`. Remove the extension while it is switched on: a switched off extension is not told that it is being removed, so its tables and files stay.
@@ -192,7 +192,7 @@ The rest was tried in the panel of the tests, with a pretended machine.
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -206,3 +206,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.

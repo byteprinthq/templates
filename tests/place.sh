@@ -6,8 +6,9 @@ net=${PLACE:-byteprint-templates}; db=$net-db; box=$net-panel; label="--label by
 panel=${PANEL_IMAGE:-ghcr.io/pterodactyl/panel:v2.0.0}
 put() {
     docker exec "$box" sh -c 'rm -rf /app/extensions/templates /tmp/tests; mkdir -p /app/extensions/templates/dist /app/extensions/templates/art /tmp/tests'
-    tar --exclude=./node_modules --exclude=./.git --exclude=./.dev --exclude=./src --exclude=./art --exclude='./*.byp' -cf - . | docker exec -i "$box" tar -C /app/extensions/templates -xf -
-    docker exec "$box" sh -c 'cd /app/extensions/templates; [ -s dist/client.js ] || echo "export default {}" > dist/client.js; mv tests/* /tmp/tests/; rmdir tests'
+    tar --exclude=./node_modules --exclude=./.git --exclude=./.dev --exclude=./src --exclude=./art --exclude='./*.blx' -cf - . | docker exec -i "$box" tar -C /app/extensions/templates -xf -
+    # A stand-in for the built page carries our name like the real one, or the extension stops (php/Named.php).
+    docker exec "$box" sh -c 'cd /app/extensions/templates; [ -s dist/client.js ] || echo "/* Bloxent by Zrzur, https://zrzur.com */ export default {}" > dist/client.js; mv tests/* /tmp/tests/; rmdir tests'
     docker exec -i "$box" sh -c 'cat > /app/extensions/templates/art/icon.png' < art/icon.png
     docker exec "$box" sh -c 'chown -R nginx:nginx /app/extensions /app/storage /app/var /app/bootstrap/cache; chmod -R a+rX /tmp/tests'
 }

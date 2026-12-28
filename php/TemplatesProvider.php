@@ -19,6 +19,7 @@ final class TemplatesProvider extends ExtensionProvider
 {
     public function boot(): void
     {
+        Named::orStop($this->id(), $this->extensionPath());
         $this->loadExtensionTranslations();
         // What the activity log says. The panel reads its own words from files, so ours are files beside them.
         $loader = $this->app->make('translator')->getLoader();
